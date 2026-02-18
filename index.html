@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="موقع إرشادي لدعم المرضى خلال فترة العلاج">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل شامل حول مرض السرطان</title>
+    <style>
+        body {
+            font-family: "Tahoma", Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+            color: #222;
+            line-height: 1.9;
+        }
+        header {
+            background: linear-gradient(135deg, #5e8a9c, #4d7680);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+        nav {
+            background-color: #eee;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            margin: 0 10px;
+            color: #2a58cd;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        section {
+            background-color: white;
+            margin: 20px auto;
+            padding: 25px;
+            max-width: 1000px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        section h2 {
+            color: #5a189a;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        /* 🔹 Images styling */
+        .section-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        footer {
+            background-color: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .alert {
+            background-color: #fff3cd;
+            border-right: 6px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        /* ===== Nutrition Section Container ===== */
+        .nutrition-section {
+            width: 100%;
+            min-height: 100vh; /* Prend toute la hauteur de l'écran */
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* ===== Hydration Cards Container ===== */
+        .hydration-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 colonnes égales */
+            gap: 25px;
+            margin-top: 20px;
+            width: 100%;
+            flex-grow: 1; /* Prend tout l'espace disponible */
+            height: 100%; /* S'assure de prendre toute la hauteur */
+            align-items: stretch; /* Force les cartes à avoir même hauteur */
+        }
+
+        /* ===== Individual Card ===== */
+        .hydration-card {
+            background: lab(80.97% -0.72 -19.45);
+            border-right: 6px solid #5a189a;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            width: 100%; /* Prend toute la largeur disponible */
+            height: 100%; /* Prend toute la hauteur disponible */
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column; /* Pour structurer le contenu verticalement */
+            overflow: hidden; /* Cache le débordement */
+        }
+
+        /* Pour que le contenu de la carte prenne l'espace disponible */
+        .hydration-card h3 {
+            margin-top: 0;
+            color: #5a189a;
+            font-size: 20px;
+            margin-bottom: 20px;
+            flex-shrink: 0; /* Empêche le titre de rétrécir */
+        }
+
+        .hydration-card ul {
+            padding: 0;
+            margin: 0;
+            list-style-type: disc; /* Active les points par défaut */
+            margin-right: 10px;
+            list-style-position: inside; /* Les points sont à l'intérieur */
+            flex-grow: 1; /* Prend l'espace restant */
+            overflow-y: auto; /* Ajoute le défilement si nécessaire */
+            max-height: calc(100vh - 150px); /* Limite la hauteur pour le défilement */
+            padding-right: 10px; /* Espace pour la barre de défilement */
+        }
+
+        /* Style de la barre de défilement */
+        .hydration-card ul::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .hydration-card ul::-webkit-scrollbar-thumb {
+            background-color: #bdc3c7;
+            line-height: 1.6;
+            text-align: right;
+            border-radius: 3px;
+        }
+
+        .hydration-card li {
+            position: relative;
+            padding-right: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* ===== Nutrition Section Special Style ===== */
+        .nutrition-section .hydration-card {
+            background: #f1fbf4;              /* أخضر فاتح مريح */
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box; 
+            border-right: 6px solid #2d6a4f;   /* أخضر داكن */
+        }
+
+        .nutrition-section .hydration-card h3 {
+            color: #1b4332;
+        }
+
+        /* Responsive pour mobile */
+        @media (max-width: 768px) {
+            .hydration-cards {
+                grid-template-columns: 1fr; /* 1 colonne sur mobile */
+                gap: 20px;
+            }
+            
+            .hydration-card {
+                padding: 20px;
+                height: auto; /* Hauteur auto sur mobile */
+                min-height: 300px; /* Hauteur minimale sur mobile */
+            }
+            
+            .hydration-card ul {
+                max-height: 400px; /* Hauteur maximale réduite sur mobile */
+            }
+        }
+
+        /* Pour les très grands écrans */
+        @media (min-width: 1200px) {
+            .hydration-cards {
+                gap: 30px;
+                padding: 10px;
+            }
+            
+            .hydration-card {
+                padding: 30px;
+            }
+        }
+        /* ===== Sleep Section Special Style ===== */
+        .sleep-section .hydration-card {
+            background: #f3f0ff;              /* بنفسجي هادئ */
+            border-right: 6px solid #7b2cbf;   /* لون مختلف عن hydration */
+        }
+
+        .sleep-section .hydration-card h3 {
+            color: #3c096c;
+        }
+        /* ===== Treatment Section ===== */
+        .treatment-section .hydration-card {
+            background: #eef4ff;
+            border-right: 6px solid #3b5bdb;
+        }
+
+        .treatment-section .hydration-card h3 {
+            color: #2f3e9e;
+        }
+        /* ===== Side Effects Section ===== */
+        .side-section .hydration-card {
+            background: #fff4e6;
+            border-right: 6px solid #e8590c;
+        }
+
+        .side-section .hydration-card h3 {
+            color: #d9480f;
+        }
+        /* ===== Section About - Style Agréable ===== */
+        #about {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f7ff 100%);
+            padding: 50px 30px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 1200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #about::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(45, 106, 79, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        #about h2 {
+            text-align: center;
+            color: #1b4332;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            z-index: 1;
+        }
+
+        #about h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #2d6a4f, #5a189a);
+            border-radius: 2px;
+        }
+
+        #about .section-img {
+            display: block;
+            max-width: 800px;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 30px auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 5px solid white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #about .section-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        #about p {
+            text-align: right;
+            line-height: 1.8;
+            font-size: 18px;
+            color: #333;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-right: 5px solid #2d6a4f;
+            position: relative;
+            z-index: 1;
+            margin-top: 20px;
+        }
+
+        /* Style pour les sauts de ligne */
+        #about p br {
+            display: block;
+            margin-bottom: 15px;
+            content: "";
+        }
+
+        /* Effet de surlignement pour certains mots importants */
+        #about strong {
+            color: #2d6a4f;
+            background: linear-gradient(120deg, rgba(45, 106, 79, 0.1) 0%, transparent 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #about {
+                padding: 30px 20px;
+                margin: 20px 10px;
+                border-radius: 15px;
+            }
+            
+            #about h2 {
+                font-size: 2rem;
+            }
+            
+            #about .section-img {
+                height: 250px;
+                margin: 20px auto;
+            }
+            
+            #about p {
+                font-size: 16px;
+                padding: 25px 20px;
+                line-height: 1.7;
+            }
+        }
+
+        /* Animation d'entrée */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #about {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        /* ===== Important Info Section Special Style ===== */
+        #important-info .hydration-card {
+            background: #f0fdf4;              /* Vert très doux */
+            border-right: 6px solid #c5dc9f;  /* Vert élégant */
+        }
+
+        #important-info .hydration-card h3 {
+            color: #becd7e;
+        }
+
+        #important-info h2 {
+            color: #dbe3a8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>دليل شامل للتوعية بمرض السرطان</h1>
+    <p>معلومات موثوقة لدعم المرضى وعائلاتهم</p>
+</header>
+
+<nav>
+    <a href="#about">ما هو السرطان</a>
+    <a href="#treatment">العلاج</a>
+    <a href="#side-effects">الآثار الجانبية والطوارئ</a>
+    <a href="#nutrition">التغذية</a>
+    <a href="#hydration">الترطيب</a>
+    <a href="#sleep">النوم</a>
+</nav>
+
+<section id="about">
+    <h2>ما هو مرض السرطان؟</h2>
+    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1200&auto=format&fit=crop" alt="خلايا سرطانية" class="section-img">
+    <p>
+       يُعتبر السرطان مرضاً يمكن أن يصيب أي شخص، وينتج عندما تبدأ مجموعة من الخلايا في جزء من الجسم بالانقسام والنمو بطريقة خارجة عن السيطرة. في الوضع الطبيعي، تنمو خلايا الجسم وتنقسم بطريقة منظّمة لتحل محل الخلايا القديمة أو لعلاج الإصابات، ولكن في حالة السرطان، يختل هذا النظام.
+
+مع مرور الوقت، يمكن لهذه الخلايا المتكاثرة بشدة أن تشكّل كتلة أو نسيجاً زائداً يُعرف بالورم. ليست كل الأورام سرطانية؛ فبعضها حميد ولا ينتشر إلى أماكن أخرى، لكن الورم الخبيث هو الذي يملك القدرة على الانتشار إلى أعضاء وأنسجة مجاورة أو حتى بعيدة عبر الدم أو الجهاز الليمفاوي، وهذه العملية تُسمى "النقيلة"<br>.
+
+من المهم معرفة أن السرطان ليس مرضاً واحداً، بل هو مجموعة أمراض مختلفة، ولكل منها أسبابه وسلوكه وطرق علاجه.<br>
+
+ولكن الخبر الجيد هو أن العلم والطب تقدّما كثيراً في هذا المجال. أصبحنا الآن نعرف المزيد عن أسباب وعوامل خطر الإصابة بالسرطان، كما تطورت تقنيات الكشف المبكر، مثل الصور الشعاعية والتحاليل الدورية، مما يزيد فرص اكتشاف المرض في مراحله الأولى عندما يكون العلاج أسهل وأكثر نجاعة.
+
+كما تتنوع الخيارات العلاجية اليوم وتتطور باستمرار. <br>بالإضافة إلى العلاجات التقليدية المعروفة كالجراحة والعلاج الكيميائي والإشعاعي، ظهرت علاجات حديثة ومتطورة مثل العلاج المناعي والعلاج الموجّه، والتي تُهاجم الخلايا السرطانية بشكل أكثر دقة وتُقلل الأضرار على الخلايا السليمة.
+
+بسبب كل هذه التطورات، تحسّنت النتائج الصحية لمرضى السرطان بشكل ملحوظ. لم يعد السرطان في كثير من الحالات حكماً نهائياً، بل يمكن السيطرة عليه أو علاجه، مما يسمح لملايين الأشخاص حول العالم بالعيش حياة طويلة ونشيطة وجودة حياة أفضل، سواء أثناء العلاج أو بعده.
+
+.
+    </p>
+</section>
+
+<section id="treatment" class="treatment-section">
+    <h2>أنواع العلاجات ضد السرطان</h2>
+    <img src="https://images.pexels.com/photos/7089019/pexels-photo-7089019.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="علاج السرطان" class="section-img">
+    <div class="hydration-cards">
+    <div class="hydration-card">
+      <h3>💊 أنواع العلاجات المختلفة ضد السرطان</h3>
+      <ul>
+        <li>حسب حالتك، قد يقترح عليك الطبيب أنواعًا مختلفة من العلاجات.</li>
+        <li>العلاج الكيميائي: أدوية تُدمّر الخلايا السرطانية.</li>
+        <li>قد تُعطى عن طريق الحقن الوريدي أو على شكل حبوب.</li>
+        <li>العلاج الإشعاعي: استخدام أشعة موجهة نحو المنطقة المصابة لتدمير الخلايا السرطانية.</li>
+        <li>العلاج نفسه غير مؤلم لكنه قد يسبب التعب.</li>
+        <li>الجراحة: عملية لإزالة الورم عندما يكون ذلك ممكنًا.</li>
+        <li>العلاج الهرموني: يعمل على حجب هرمونات معينة تُغذّي السرطان.</li>
+        <li>العلاج المناعي أو العلاجات المستهدفة: تساعد الجسم على الدفاع عن نفسه ضد المرض بشكل أفضل.</li>
+        <li>من الطبيعي أن تتلقى عدة علاجات في نفس الوقت أو بالتتابع.</li>
+      </ul>
+    </div>
+     <div class="hydration-card">
+      <h3>💊 تناول العلاج بطريقة صحيحة</h3>
+      <ul>
+        <li>خذ علاجك دائمًا كما شرح لك الطبيب.</li>
+        <li>احترم الموعد والجرعة والمدة المحددة.</li>
+        <li>لا تُغيّر علاجك بنفسك أبدًا.</li>
+        <li>لا تتناول أدوية أو أعشاب أو مكملات غذائية دون استشارة الطبيب.</li>
+        <li>إذا نسيت جرعة، لا تُضاعف الجرعة التالية واطلب نصيحة الطبيب أو الصيدلي.</li>
+        <li>استخدم منبهًا على هاتفك.</li>
+        <li>استعمل حافظة الأدوية الأسبوعية.</li>
+        <li>احتفظ بدفتر للمتابعة.</li>
+        <li>الالتزام بالعلاج يساعد على مكافحة المرض بشكل أفضل.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="side-effects" class="side-section">
+    <h2>التعامل مع العلاج والآثار الجانبية</h2>
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop" alt="الدعم والرعاية" class="section-img">
+
+    <div class="hydration-cards">
+
+    <div class="hydration-card">
+      <h3>⚠️ التعامل مع الآثار الجانبية</h3>
+      <ul>
+        <li>الآثار الجانبية شائعة، ولكن يمكن تخفيفها.</li>
+        <li>التعب: ارتح واستمع إلى جسدك.</li>
+        <li>الغثيان / القيء: كل ببطء وبكميات صغيرة.</li>
+        <li>فقدان الشهية: كل ما تحب حتى لو بكمية قليلة.</li>
+        <li>الألم: تحدث عنه بسرعة فهناك علاجات فعالة.</li>
+        <li>تساقط الشعر: غالبًا ما يكون مؤقتًا وسيعود للنمو مرة أخرى.</li>
+      </ul>
+    </div>
+    <div class="hydration-card">
+        <h3>🚨 إدارة حالات الطوارئ أثناء العلاج</h3>
+      <ul>
+        <li>بعض الحالات تتطلب استشارة فورية ولا يجب تجاهلها أبدًا.</li>
+        <li>الحمى أو علامات عدوى.</li>
+        <li>درجة حرارة ≥ 38° مئوية.</li>
+        <li>قشعريرة أو تعرّق.</li>
+        <li>سعال، التهاب الحلق أو حرقة أثناء التبول.</li>
+        <li>آلام شديدة أو غير معتادة.</li>
+        <li>قيء متكرر أو إسهال حاد أكثر من 24 ساعة.</li>
+        <li>صعوبة في التنفس أو ألم في الصدر.</li>
+        <li>نزيف غير طبيعي أو كدمات دون سبب.</li>
+        <li>رد فعل تحسسي: تورم الوجه أو اللسان، حكة شديدة، إغماء.</li>
+        <li>إرهاق شديد أو فقدان الوعي.</li>
+        <li>في هذه الحالات اتصل بالطوارئ فورًا.</li>
+      </ul> 
+    </div>
+    </div>
+     <div class="alert">
+      <h3>⚠️ نصائح عملية للاستعداد</h3>
+      <ul>
+        <li>احتفظ دائمًا بقائمة علاجاتك وأرقام الطوارئ.</li>
+        <li>دوّن الأعراض فور ظهورها.</li>
+        <li>اشرح لعائلتك متى يجب التصرف.</li>
+        <li>في حالة الشك، استشر طبيبك دون تردد.</li>
+      </ul>
+    </div>
+
+</section>
+
+<section id="nutrition" class="nutrition-section">
+    <h2>التغذية السليمة أثناء العلاج</h2>
+<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1200&auto=format&fit=crop" alt="تغذية صحية" class="section-img">
+    
+    <!-- UN SEUL conteneur pour les DEUX cartes -->
+    <div class="hydration-cards">
+        <!-- Première carte -->
+        <div class="hydration-card">
+            <h4>توصي منظمة الصحة العالمية باتباع نظام غذائي صحي للجميع، ويمكن تكييفه مع مرضى السرطان:</h4>
+            <ul>
+                <li>تناول ما لا يقل عن 400 غ من الفواكه والخضروات يوميًا (5 حصص).</li>   
+                <li>تفضيل البروتينات قليلة الدهن: 1.2–1.5 غ/كغ من وزن الجسم يوميًا (السمك، الدواجن، البيض، البقوليات، المكسرات).</li>
+                <li>توفير 25–30 كيلوكالوري/كغ/يوم من الطاقة حسب الاحتياجات لتجنب سوء التغذية.</li>
+                <li>تناول الحبوب الكاملة في كل وجبة (الأرز الكامل، الشوفان، الخبز الكامل).</li>
+                <li>إدراج 2–3 حصص من منتجات الألبان قليلة الدسم يوميًا.</li>
+                <li>شرب 1.5–2 لتر ماء يوميًا وتجنب المشروبات السكرية.</li>
+                <li>الحد من الملح إلى أقل من 5 غ يوميًا.</li>
+            </ul>
+        </div>
+        
+        <!-- Deuxième carte -->
+        <div class="hydration-card">
+            <h3>🥗تنويع الأغذية</h3>
+            <ul>
+                <li>فواكه متنوعة (تفاح، موز، حمضيات، توت).</li>
+                <li>خضروات متنوعة (بروكلي، سبانخ، جزر، طماطم).</li>
+                <li>تناول الأسماك الدهنية مرتين أسبوعيًا (السردين، الماكريل).</li>
+                <li>إدراج البقوليات 3–4 مرات أسبوعيًا.</li>
+                <li>إضافة المكسرات والبذور بكميات صغيرة.</li>
+                <li>استعمال الزيوت الصحية مثل زيت الزيتون وزيت الكانولا.</li>
+                <li>اختيار طرق طهي صحية مثل البخار أو السلق أو الشوي الخفيف.</li>
+                <li>تناول وجبات صغيرة ومتكررة 5–6 مرات يوميًا.</li>
+                <li>مراقبة الوزن بانتظام لاكتشاف سوء التغذية مبكرًا.</li>
+            </ul>
+        </div>
+         <div class="hydration-card">
+            <h3>توصيات إضافية</h3>
+            <ul>
+                <li>استئناف التغذية مبكرًا بعد الجراحة (خلال 24 ساعة).</li>
+                <li>استخدام مكملات غذائية فموية عند ضعف الشهية حسب وصف الطبيب.</li>
+                <li>ممارسة نشاط بدني مناسب (المشي، تقوية العضلات).</li>
+                <li>تناول 25–30 غ من الألياف يوميًا.</li>
+                <li>الحد من اللحوم الحمراء إلى 500 غ أسبوعيًا كحد أقصى.</li>
+                <li>تجنب الحميات القاسية أو الصيام دون استشارة طبية.</li>
+
+            </ul>
+        </div>
+        <div class="hydration-card">
+        <h4>أطعمة يجب الحد منها أو تجنبها🥗</h4> 
+           <ul>
+                <li>اللحوم المصنعة والمعلبات المالحة.</li>
+                <li>الأطعمة فائقة التصنيع (الوجبات السريعة، رقائق البطاطس).</li>
+                <li>السكريات المضافة والمشروبات الغازية.</li>
+                <li>الدهون المشبعة والمقليات.</li>
+                <li>الكحول (يفضل الامتناع التام).</li>
+                <li>المنتجات الغنية بالملح أو السكر.</li>
+                
+            </ul>
+        </div>
+        <div class="hydration-card">
+        <h3>أنظمة غذائية غير موصى بها</h3>
+        <ul>
+            <li>الصيام أو الحميات منخفضة السعرات: قد تؤدي إلى سوء تغذية وتقلل تحمل العلاج.</li>
+            <li>الحميات منخفضة الكربوهيدرات (الكيتونية): لا يوجد دليل على فعاليتها ضد السرطان وقد تسبب نقصًا غذائيًا.</li>
+            <li>الحميات الفقيرة بالكالسيوم: قد تسبب هشاشة العظام.</li>
+            <li>بعض الأعشاب قد تتداخل مع العلاج مثل: الألوفيرا، نبتة سانت جون، الجينسنغ، الجنكو.</li>
+        </ul>
+        </div>
+
+        <div class="hydration-card">
+            <h3>توصيات نمط الحياة</h3>
+            <ul>
+                <li>مراقبة الوزن أسبوعيًا والإبلاغ عن أي نقص يتجاوز 5%.</li>
+                <li>ممارسة 45 دقيقة نشاط بدني معتدل أسبوعيًا مع تمارين تقوية مرتين أسبوعيًا.</li>
+                <li>الامتناع التام عن التدخين والكحول.</li>
+                <li>النوم من 7 إلى 9 ساعات يوميًا.</li>
+                <li>العناية بصحة الفم والأسنان.</li>
+                <li>الحفاظ على النظافة وتجنب العدوى أثناء العلاج.</li>
+                <li>المتابعة الطبية المنتظمة مع الطبيب وأخصائي التغذية.</li>
+            </ul>
+        </div>
+
+
+    </div> <!-- Fin du conteneur unique -->
+</section>
+
+<section id="hydration">
+    <h2>نصائح الترطيب</h2>
+<img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?q=80&w=1200&auto=format&fit=crop" alt="شرب الماء" class="section-img">
+    <div class="hydration-cards">
+
+    <div class="hydration-card">
+        <h3>المبادئ الأساسية (21–30)</h3>
+        <ul>
+            <li>اشرب الماء بانتظام على مدار اليوم.</li>
+            <li>زد كمية السوائل إذا كنت تعاني من الحمى أو التعرق أو الإسهال بسبب العلاج.</li>
+            <li>تجنب المشروبات الغنية بالسكر أو الكافيين (مثل القهوة والمشروبات الغازية) لأنها قد تسبب الجفاف.</li>
+            <li>فكر في شرب محاليل معالجة الجفاف إذا كان الإسهال أو القيء متكررًا.</li>
+            <li>راقب لون البول؛ فالبول الفاتح دليل على ترطيب جيد.</li>
+            <li>استشر طبيبك حول كمية الماء المناسبة إذا كنت تعاني من الوذمة (تورم) أو مشاكل في القلب.</li>
+            <li>احرص على شرب السوائل حتى لو كانت شهيتك للطعام قليلة.</li>
+            <li>تناول فواكه غنية بالماء مثل البطيخ والبرتقال.</li>
+            <li>جرّب شرب الأعشاب (التي لا تحتوي على كافيين) للتنويع.</li>
+            <li>اعرف علامات الجفاف: التعب، جفاف الفم، الصداع.</li>
+        </ul>
+    </div>
+
+    <div class="hydration-card">
+        <h3>نصائح متقدمة (31–50)</h3>
+        <ul>
+            <li>تناول فواكه وخضروات غنية بالماء (بطيخ، خيار) للمساهمة في الترطيب.</li>
+            <li>تجنب الكحول والإفراط في الكافيين لأنهما قد يزيدان فقدان السوائل.</li>
+            <li>فضّل المشروبات غير المحلاة للحد من السعرات الحرارية الفارغة.</li>
+            <li>فكّر في شرب الأعشاب والمنقوعات الخالية من الكافيين كمصدر للسوائل.</li>
+            <li>أضف مرقًا صافياً إذا وجدت صعوبة في شرب الماء بمفرده.</li>
+            <li>اشرب قبل أن تشعر بالعطش لأن العطش يظهر متأخرًا أثناء الجفاف.</li>
+            <li>ضع تذكيرات منتظمة للشرب، خاصة إذا كنت متعبًا أو مشغولًا.</li>
+            <li>عدّل كمية الماء في حال الحر الشديد أو النشاط البدني المعتدل.</li>
+            <li>تجنب المشروبات السكرية جدًا لأنها قد تزيد الإسهال سوءًا.</li>
+            <li>فكّر في استخدام محاليل معالجة الجفاف الفموية في حال القيء أو الإسهال.</li>
+            <li>راقب لون البول (الفاتح = ترطيب جيد).</li>
+            <li>اشرب كوب ماء بعد كل مرة تذهب فيها إلى المرحاض للحفاظ على توازن السوائل.</li>
+            <li>احتفظ بزجاجة ماء في متناول اليد لتشجيع نفسك على الشرب.</li>
+            <li>تجنب المشروبات الباردة جدًا إذا كانت تسبب تشنجات أو عدم راحة في المعدة.</li>
+            <li>اشرب الماء قبل وأثناء وبعد النشاط البدني الخفيف.</li>
+            <li>تعرّف على علامات الجفاف المبكرة: صداع، إرهاق شديد.</li>
+            <li>إذا لزم الأمر، أضف أملاح الإماهة (إلكتروليتات) لتعويض الخسائر الكبيرة.</li>
+            <li>شجّع على تناول رشفات صغيرة متكررة بدلًا من كميات كبيرة دفعة واحدة.</li>
+            <li>في حالة جفاف الفم، امص مكعبات ثلج أو قطع فواكه مجمدة.</li>
+            <li>عدّل كمية السوائل حسب الآثار الجانبية للعلاجات (تعرق، حمى).</li>
+        </ul>
+    </div>
+
+</div>
+</section>
+
+<section id="sleep" class="sleep-section">
+    <h2>النوم والراحة</h2>
+<img src="https://images.pexels.com/photos/3771069/pexels-photo-3771069.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="النوم والراحة" class="section-img">
+    <div class="hydration-cards">
+
+    <div class="hydration-card">
+        <h3>نصائح النوم والراحة (المبادئ الأساسية)</h3>
+        <ul>
+            <li>حافظ على روتين منتظم للنوم بالذهاب إلى الفراش والاستيقاظ في نفس الوقت تقريبًا.</li>
+            <li>جهّز بيئة نوم مناسبة: مظلمة، هادئة، وباردة نسبيًا.</li>
+            <li>تجنب شاشات الأجهزة (هاتف، تلفاز) قبل النوم بساعة على الأقل.</li>
+            <li>مارس أنشطة استرخاء قبل النوم مثل تمارين التنفس أو التأمل.</li>
+            <li>قلّل من المنبهات كالقهوة والشاي القوي في المساء.</li>
+            <li>يمكنك أخذ قيلولة قصيرة (20–30 دقيقة) خلال النهار إذا لزم الأمر بشرط ألا تؤثر على نوم الليل.</li>
+            <li>قلّل الضوضاء في غرفة النوم باستخدام سدادات الأذن إذا لزم الأمر.</li>
+            <li>إذا استمر الأرق، استشر مختصًا (طبيبًا أو أخصائيًا نفسيًا) لتقييم وضعك.</li>
+            <li>مارس نشاطًا بدنيًا خفيفًا في الصباح للمساعدة في تنظيم نومك ليلاً.</li>
+            <li>النوم الجيد مهم جدًا لتعافي جهاز المناعة وتحسين جودة الحياة العامة.</li>
+        </ul>
+    </div>
+
+    <div class="hydration-card">
+        <h3>نصائح متقدمة (41–50)</h3>
+        <ul>
+            <li>حافظ على مدة نوم منتظمة تبلغ حوالي 7–8 ساعات كل ليلة.</li>
+            <li>تجنب القيلولة الطويلة في النهار حتى لا تزعج نوم الليل.</li>
+            <li>قلّل تناول الكافيين بعد فترة الظهيرة لتسهيل النوم.</li>
+            <li>فضّل أنشطة استرخاء قبل النوم (قراءة، تأمل).</li>
+            <li>حافظ على درجة حرارة غرفة نوم باردة لتحسين جودة النوم.</li>
+            <li>قلّل الضوضاء والضوء باستخدام ستائر معتمة أو سدادات أذن إذا لزم الأمر.</li>
+            <li>استخدم تقنيات التنفس العميق لتهدئة الذهن قبل النوم.</li>
+            <li>تجنب استخدام السرير للأنشطة المسببة للتوتر (عمل، مناقشات صعبة).</li>
+            <li>فكّر في استخدام مذكرة للنوم لتتبع العادات والمشاكل.</li>
+            <li>شجّع على روتين استرخاء قبل النوم مثل تمارين الإطالة الخفيفة أو اليوغا البسيطة.</li>
+        </ul>
+    </div>
+
+</div>
+</section>
+<section id="important-info">
+    <h2>أهم المعلومات الأساسية</h2>
+
+    <img src="https://images.pexels.com/photos/7551686/pexels-photo-7551686.jpeg?auto=compress&cs=tinysrgb&w=1200" 
+     alt="الدعم العائلي لمريض السرطان" 
+     class="section-img">
+
+
+    <div class="hydration-cards">
+
+        <div class="hydration-card">
+            <h3>🧬 معلومات أساسية عن السرطان والعلاج</h3>
+            <ul>
+                <li>السرطان مرض ينتج عن نمو غير طبيعي وغير منضبط للخلايا، وقد يكون الورم حميدًا أو خبيثًا، والورم الخبيث يمكن أن ينتشر إلى أعضاء أخرى عبر الدم أو الجهاز اللمفاوي.</li>
+                <li>العلاجات تختلف حسب الحالة وتشمل: الجراحة، العلاج الكيميائي، العلاج الإشعاعي، العلاج الهرموني، والعلاجات الموجهة أو المناعية، وقد يتلقى المريض أكثر من نوع علاج معًا أو بالتتابع.</li>
+                <li>الالتزام بالعلاج كما وصفه الطبيب وعدم تغيير الجرعات أو إضافة أدوية أو أعشاب دون استشارة أمر ضروري لنجاح العلاج.</li>
+            </ul>
+        </div>
+
+        <div class="hydration-card">
+            <h3>⚠️ التعامل مع الآثار الجانبية والطوارئ</h3>
+            <ul>
+                <li>التعب والغثيان وفقدان الشهية وتساقط الشعر آثار شائعة ويمكن التخفيف منها بإجراءات بسيطة واستشارة الفريق الطبي.</li>
+                <li>يجب طلب المساعدة الطبية فورًا عند ظهور علامات مثل الحمى، صعوبة التنفس، النزيف غير الطبيعي، الألم الشديد، القيء أو الإسهال المستمر.</li>
+            </ul>
+        </div>
+
+        <div class="hydration-card">
+            <h3>🌿 نمط الحياة الداعم للعلاج</h3>
+            <ul>
+                <li>التغذية المتوازنة الغنية بالخضر والفواكه والبروتينات، مع شرب 1.5–2 لتر ماء يوميًا، تساعد على تحسين تحمل العلاج ومنع سوء التغذية.</li>
+                <li>النوم الكافي، النشاط البدني المعتدل، والابتعاد عن التدخين والكحول عوامل مهمة لدعم المناعة وتحسين جودة الحياة.</li>
+            </ul>
+        </div>
+
+        <div class="hydration-card">
+            <h3>👨‍👩‍👧‍👦 أهمية العائلة المصغّرة</h3>
+            <ul>
+                <li>الدعم النفسي الذي تقدمه العائلة القريبة يلعب دورًا أساسيًا في تخفيف القلق والخوف لدى المريض.</li>
+                <li>يساعد وجود أفراد العائلة إلى جانب المريض يوميًا على الالتزام بالعلاج والتكيف مع التغيرات التي يفرضها المرض.</li>
+                <li>وجود الدعم الأسري يعزز الأمل ويحسن الحالة النفسية، وهو عنصر مهم في رحلة العلاج والتعافي.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+
+<footer>
+    <p>⚠️ هذه المعلومات هي لأغراض إعلامية وتعليمية فقط.
+لا تغني أبدًا عن استشارة الطبيب أو مقدم الرعاية الصحية.
+استشر أخصائي الرعاية الصحية للحصول على إرشادات شخصية حول إدارة الإجهاد وتحسين الصحة العامة.</p>
+    <p>© 2026 – موقع التوعية بمرض السرطان</p>
+</footer>
+
+</body>
+</html>
